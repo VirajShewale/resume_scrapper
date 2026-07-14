@@ -1,0 +1,28 @@
+    # ── Web framework ────────────────────────────────────────────────────────────
+    fastapi==0.111.0
+    uvicorn[standard]>=0.12.0,<1.0.0
+
+    # ── Browser automation ───────────────────────────────────────────────────────
+    # browser-use==0.1.48 API: Agent(task, llm, browser), Browser(BrowserConfig), BrowserConfig
+    # No BrowserSession, no ChatLiteLLM — those imports don't exist in any PyPI release.
+    browser-use==0.1.48
+    playwright>=1.52.0
+
+    # ── LLM — use langchain-google-genai (already pulled by browser-use==0.1.48) ──
+    # Do NOT add litellm: every litellm>=1.53 requires openai>=2.x which conflicts
+    # with browser-use==0.1.48's openai<2.0.0 requirement.
+    langchain-google-genai==2.1.2       # pinned to what browser-use==0.1.48 resolves to
+    langchain-core==0.3.49              # pinned to what browser-use==0.1.48 resolves to
+
+    # ── Mistral (standalone, does not touch openai version) ──────────────────────
+    mistralai==1.5.1
+
+    # ── OpenAI — must be <2.0.0 (browser-use==0.1.48 + langchain-openai require it) ─
+    openai>=1.68.2,<2.0.0
+
+    # ── Core ─────────────────────────────────────────────────────────────────────
+    python-dotenv>=1.2.2
+    pydantic>=2.10.4,<2.11.0
+    anyio>=4.9.0,<5.0.0
+
+    patchright==1.60.0
